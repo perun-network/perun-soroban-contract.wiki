@@ -37,7 +37,15 @@ The [Perun Developer Tutorial](https://labs.hyperledger.org/perun-doc/go-perun/i
 
 ## Developing Perun Channels on Soroban
 
-@jb, ih
+The core component of the Soroban SDK is the Contract Execution Environment (**soroban_sdk::Env**), which stores the relevant information about the currently executing contract. It provides access to key components that are required for implementing Perun payment channels. In what follows, we describe these components and their functions in the Perun payment channel contract.
+
+The **soroban_sdk::Env::storage()** function is used to store and retrieve contract data. This object is utilized to define our payment channel along with all its parameters. The channel's state and parameters can be accessed and modified as needed throughout the channel's lifetime.
+
+The **soroban_sdk::Env::ledger()** function primarily serves to record timestamps and to organize sequences of events that are pertinent for channel users.
+
+The **soroban_sdk::Env::events()** function provides the capacity to emit significant events, which are recorded and utilized by Perun to process channel-related information.
+
+Furthermore, **soroban_sdk::token** enables us to invoke token contract functions that are deployed on the Stellar blockchain. This includes minting tokens that are deposited into our channel during the funding phase and transferring them back to the users when necessary. The users are identified by their public keys in **soroban_sdk::Address**, providing the identifier necessary to send and receive tokens.
 
 ## Current status and Outlook
 
