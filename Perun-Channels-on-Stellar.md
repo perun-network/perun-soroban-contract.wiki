@@ -84,7 +84,7 @@ Our Off-Chain part consists of both the contract bindings, as well as the perun-
 We plan to use the [Go Horizon SDK](https://github.com/stellar/go) for this.
 In general, regarding “Things needed from Stellar side” the execution of this part profits greatly from a powerful go-sdk for stellar. Major issues will be encoding data (e.g. signing state so that it can be verified on-chain) and observing events on-chain.
 
-_General steps_
+#### General steps
 
 **Preparation**
 
@@ -105,7 +105,7 @@ Description: Implement an offchain interface for the Perun Channel Script, which
 
 Things needed from Stellar side:
 
-_Wallet implementation_
+#### Wallet implementation
 
 [type Wallet interface](https://github.com/hyperledger-labs/go-perun/blob/1fc30ba43eaae379ed5c566bdcf79edafc598b88/wallet/wallet.go#L21): Represents a set of accounts.
 * _func Unlock(Address) (Account, error):_ Unlocks a wallet account.
@@ -141,7 +141,7 @@ Most backends required a dedicated wallet implementation handling our use-cases.
 
 Things needed from Stellar side:Might be given by Go Horizon SDK
 
-_Channel implementation_
+#### Channel implementation
 
 [type Backend interface](https://github.com/hyperledger-labs/go-perun/blob/1fc30ba43eaae379ed5c566bdcf79edafc598b88/channel/backend.go#L29): Provides utilities for the channel abstraction.
 * _func CalcID(*Params) ID:_ Calculates the channel identifier from the parameters.
@@ -198,7 +198,7 @@ Description: Unit tests for wallet and channel as well as On-chain integration t
 
 Things needed from Stellar side: Testnet and/or access to local devnet ✔️
 
-_CLI Demo client_
+#### CLI Demo client
 
 **CLI executable**
 
