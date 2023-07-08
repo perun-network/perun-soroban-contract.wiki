@@ -49,7 +49,7 @@ Furthermore, **soroban_sdk::token** enables us to invoke token contract function
 
 # Current status and Outlook
 
-After developing a concept for developing Perun Channels on Soroban and implementing an initial version of the channel contract the next steps in developing Perun Channels for Stellar are outlined below.
+After developing a concept for Perun Channels on Soroban and implementing an initial version of the channel contract the next steps in developing Perun Channels for Stellar are outlined below. The development is split into two major parts: On-Chain (smart contracts) and Off-Chain (Make Perun Channels accessible via the go-perun library).
 
 ## On-Chain part
 
@@ -73,9 +73,9 @@ Description: Start with a stripped down, easy version of our contract to familia
 
 Things needed from Stellar side: Nice to have would be example Scripts which could be used as a reference. ✔️
 
-**Extend channel contract to full functionality**
+**Extend channel contract to full functionality** (partially done)
 
-Description: The result will be a secure two-party payment-channel contract.
+Description: The result will be a secure two-party payment-channel contract. (✔️)
 
 Things needed from Stellar side: On-chain: Signature verification, UDT support, Unique channel identification, Storage handling: The ability to store the channel parameters / the state
 
