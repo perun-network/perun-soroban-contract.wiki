@@ -2,17 +2,19 @@
 This grant aims to integrate Perun payment channels into Stellar. This will foster fast and secure payment settlement on Stellar. As part of this grant we will adapt the go-perun framework so that two-party single-asset payment channels between users on Stellar can be created, processed, closed and disputed.
 
 Perun is a state channel protocol. You can find an introduction in the next section and a detailed description [here](https://labs.hyperledger.org/perun-doc/). Although the Perun protocol itself is blockchain agnostic, there are some adjustments necessary to integrate a new blockchain. These adjustments usually express themselves through the contracts deployed on the respective chains as well as the blockchain-specific backend that interfaces with the [go-perun](https://github.com/hyperledger-labs/go-perun) core framework.
-As Stellar is an account-based ledger, the adjustments will be similar to other account-based ledgers currently supported in go-perun. This document provides details about all the necessary adjustments, but here is a short list for overview:
-The Funding Protocol. How do parties open and fund a channel?
-Channel Settlement. How is a channel settled and more specifically, how are funds withdrawn from a channel?
-Channel Contract Instances. On account-based ledgers, contracts are usually singletons (they have a single contract instance that keeps the contract state).
-Channel Fees. We will explain how we intend to reimburse the party that initially opens the channel (and therefore has to pay for the channel’s live cell) upon channelsettlement.
+As Stellar is an account-based ledger, the adjustments will be similar to other account-based ledgers currently supported in go-perun. 
+
+This document provides an overview of Perun Channels, its architecture, details about the necessary adjustments for Soroban as well as an overview about the current state of development and next steps.
 
 # Overview of the Perun L2 technology 
 **Perun protocol:** The Perun channel protocol is an instance of a state channel protocol that results from a series of renowned research papers (EUROCRYPT, CCS, S&P). The protocol allows a fixed group of participants to open a channel between each other such that the deposited funds can then be transferred within the group with a local consensus at zero cost and nearly zero latency using off-chain transactions. The Perun protocol guarantees the security of the funds at all times. If a dispute arises (for example, one party goes offline) the protocol provides a way for honest participants to receive a payout according to the most recently agreed off-chain state.
+
 **Custom transaction logic:** The Perun protocol also allows for imposing arbitrary logic on a channel so that transactions can be made even without full off-chain consensus. For example, this allows for realizing atomic off-chain swaps with complex transaction logic.
+
 **Cross-chain transactions:** Due to the local consensus mechanism, the Perun protocol can be extended to supporting cross-chain channels, where the deposited assets may lie on different blockchain networks (e.g., ETH and ADA). Implementing this functionality is work in progress but we eventually plan to bring it to all supported blockchain backends.
+
 **Implementation:** The Go-Perun library implements the Perun protocol in an abstract sense so that it can be used with arbitrary blockchain backends given an implementation of the corresponding backend module. We currently offer backends for Ethereum, Cosmos, Internet Computer, Cardano, Nervos and Polkadot.
+
 **Virtual Channels:** The main focus of this proposal lies on the virtual channel technology. A virtual channel is a channel that is established off-chain, resulting in great scalability, minimum delays and fees. It allows connecting parties that do already have an open ledger channel with the same intermediary (Hub). The idea is that if the parties have an open ledger channel to the same intermediary (Hub), then a virtual channel between the parties can be established through transactions in the open ledger channels. This is much more efficient compared to opening a channel via slow and costly on-chain transactions. Our papers [1, 2] describe how to realize virtual channels on a single network. 
 
 1. White paper: https://perun.network/wp-content/uploads/Perun2.0.pdf (with references to the scientific papers)
