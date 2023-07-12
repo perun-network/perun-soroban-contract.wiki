@@ -37,15 +37,16 @@ The [Perun Developer Tutorial](https://labs.hyperledger.org/perun-doc/go-perun/i
 
 # Developing Perun Channels on Soroban
 
-The core component of the Soroban SDK is the Contract Execution Environment (**soroban_sdk::Env**), which stores the relevant information about the currently executing contract. It provides access to key components that are required for implementing Perun payment channels. In what follows, we describe these components and their functions in the Perun payment channel contract.
+The core component of the Soroban SDK is the Contract Execution Environment (**soroban_sdk::Env**), which stores the relevant information about the currently executing contract. It provides access to key components that are required for implementing Perun payment channels. In what follows, we describe these components and their role in the Perun payment channel contract.
 
-The **soroban_sdk::Env::storage()** function is used to store and retrieve contract data. This object is utilized to define our payment channel along with all its parameters. The channel's state and parameters can be accessed and modified as needed throughout the channel's lifetime.
+The **soroban_sdk::Env::storage()** function is used to store and retrieve contract data. This object is utilized to define our payment channel along with all its parameters. Here, every channel object is initialized with a unique identifier and stores the channel's "State" and "Parameter" objects. These two structs fully define the properties and current state of the payment channel. They can be accessed and modified as needed throughout the channel's lifetime. 
 
-The **soroban_sdk::Env::ledger()** function primarily serves to record timestamps and to organize sequences of events that are pertinent for channel users.
+The **soroban_sdk::Env::ledger()** is primarily used to log timestamps and sequence relevant events for channel users. Perun relies on timestamps for two key reasons. Firstly, it uses time constants to measure the time taken by users to respond to specific requests. Secondly, it determines state transitions based on the chronological order of emitted events. As such, the ability to track time on-chain becomes integral to our payment channel implementation.
 
-The **soroban_sdk::Env::events()** function provides the capacity to emit significant events, which are recorded and utilized by Perun to process channel-related information.
+The **soroban_sdk::Env::events()** function provides the capacity to publish significant events that occur on-chain. This enables 
+ a crucial part of the communication between the Smart Contract representation of Perun and the off-chain protocol implementation. The events are typically triggered by the channel users. Such events can be initiated, e.g. by depositing the requested collateral into the Perun Smart Contract, or requesting the conclusion of the channel and subsequent settlement of deposited funds. Perun processes these events and determines the consequent state transitions.
 
-Furthermore, **soroban_sdk::token** enables us to invoke token contract functions that are deployed on the Stellar blockchain. This includes minting tokens that are deposited into our channel during the funding phase and transferring them back to the users when necessary. The users are identified by their public keys in **soroban_sdk::Address**, providing the identifier necessary to send and receive tokens.
+Further, **soroban_sdk::token** allows us to invoke token contract functions that are deployed on the Stellar blockchain. This includes minting tokens that are deposited into our channel during the funding phase and transferring them back to the users when necessary. The Stellar blockchain users themselves are identified by their public address provided by **soroban_sdk::Address**. This identifier is necessary to send, receive tokens but also to authenticate usage of contract invocation.
 
 # Current status and Outlook
 
