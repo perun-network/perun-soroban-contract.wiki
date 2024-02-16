@@ -74,15 +74,15 @@ Description: Start with a stripped down, easy version of our contract to familia
 
 Things needed from Stellar side: Nice to have would be example Scripts which could be used as a reference. ✔️
 
-**Extend channel contract to full functionality** (partially done)
+**Extend channel contract to full functionality** (completed)
 
-Description: The result will be a secure two-party payment-channel contract. (✔️)
+Description: The result will be a secure two-party payment-channel contract. ✔️
 
 Things needed from Stellar side: On-chain: Signature verification, UDT support, Unique channel identification, Storage handling: The ability to store the channel parameters / the state
 
-**Tests (partially done)**
+**Tests (completed)**
 
-Description: Setting up a testsuite with Soroban and developing Unit tests for the Perun channel contract code. This only concerns the on-chain part w/o any interaction from off-chain code. (✔️)
+Description: Setting up a testsuite with Soroban and developing Unit tests for the Perun channel contract code. This only concerns the on-chain part w/o any interaction from off-chain code. ✔️
 
 Things needed from Stellar side: Documentation and/or examples ✔️ Testnet and/or access to local devnet ✔️
 
@@ -92,22 +92,22 @@ Our Off-Chain part consists of both the contract bindings, as well as the perun-
 
 ### General steps
 
-**Preparation**
+**Preparation (completed)**
 
-Description: Familiarize with the Go Horizon SDK
+Description: Familiarize with the Go Horizon SDK ✔️
 
-Things needed from Stellar side: Documentation, Examples
+Things needed from Stellar side: Documentation, Examples ✔️
 
-**Encoding**
+**Encoding (completed)**
 
 Description: This is best described with an example: The on-chain script will have to reason about custom structs such as ChannelState and 
-ChannelParameters. We will have to read those from the chain, write those to the chain and sign e.g. the ChannelState so that it can be verified on-chain. 
+ChannelParameters. We will have to read those from the chain, write those to the chain and sign e.g. the ChannelState so that it can be verified on-chain. ✔️
 
-Things needed from Stellar side: A collection of algorithms that are accessible both on-chain and through go (offchain):Encode (e.g. struct -> bytes)Decode (e.g. bytes -> struct)VerifySignatureSignData (only off-chain, so that the signature can be verified on encoded data on-chain)
+Things needed from Stellar side: A collection of algorithms that are accessible both on-chain and through go (offchain):Encode (e.g. struct -> bytes)Decode (e.g. bytes -> struct)VerifySignatureSignData (only off-chain, so that the signature can be verified on encoded data on-chain) ✔️
 
-**Contract bindings**
+**Contract bindings (completed)**
 
-Description: Implement an offchain interface for the Perun Channel Script, which allows to open, close, fund, etc.
+Description: Implement an offchain interface for the Perun Channel Script, which allows to open, close, fund, etc. ✔️
 
 Things needed from Stellar side:
 
@@ -128,24 +128,24 @@ Things needed from Stellar side:
 * _func DecodeSig(io.Reader) (Sig, error):_ Decodes a signature.
 * _func VerifySignature(msg []byte, sign Sig, a Address) (bool, error):_ Verifies a signature.
 
-**Preparation**
+**Preparation (completed)**
 
-Description: Plan the wallet implementation. This depends on the results from “General steps”.
-
-Things needed from Stellar side:
-
-**Implement the go-perun interfaces**
-
-Description: See above
+Description: Plan the wallet implementation. This depends on the results from “General steps”. ✔️
 
 Things needed from Stellar side:
 
-**Filesystem Wallet**
+**Implement the go-perun interfaces (completed)**
 
-Description: Signature and Verification of messages happening offchain are handled by a wallet accessible through Go.
-Most backends required a dedicated wallet implementation handling our use-cases.
+Description: See above ✔️
 
-Things needed from Stellar side:Might be given by Go Horizon SDK
+Things needed from Stellar side:
+
+**Filesystem Wallet (completed)**
+
+Description: Signature and Verification of messages happening offchain are handled by a wallet accessible through Go. 
+Most backends required a dedicated wallet implementation handling our use-cases. ✔️
+
+Things needed from Stellar side:Might be given by Go Horizon SDK ✔️
 
 ### Channel implementation
 
@@ -168,52 +168,52 @@ Things needed from Stellar side:Might be given by Go Horizon SDK
 * _func Err() error:_ Returns a subscription error.
 * _func Close() error:_ Closes the subscription.
 
-**Preparation**
+**Preparation (completed)**
 
-Description: How to observe onchain state changes? Relevant for adjudicator and associated subscription
-
-Things needed from Stellar side: 
-
-**Adjudicator Subscription**
-
-Description: Implement an event subscription listening to onchain events related to a channel handled by a Perun Channel Contract.
+Description: How to observe onchain state changes? Relevant for adjudicator and associated subscription ✔️
 
 Things needed from Stellar side: 
 
-**Adjudicator**
+**Adjudicator Subscription (completed)**
 
-Description: Implement the adjudicator interface using the aforementioned subscription.
+Description: Implement an event subscription listening to onchain events related to a channel handled by a Perun Channel Contract. ✔️
+
+Things needed from Stellar side: 
+
+**Adjudicator (completed)**
+
+Description: Implement the adjudicator interface using the aforementioned subscription. ✔️
 
 Things needed from Stellar side:
 
-**Funder**
+**Funder (completed)**
 
-Description: Implement offchain logic to handle funding of channels.
+Description: Implement offchain logic to handle funding of channels. ✔️
 
 Things needed from Stellar side:
 
-**Backend**
+**Backend (completed)**
 
-Description: Implement backend interface
+Description: Implement backend interface ✔️
 
 Things needed from Stellar side: 
 
-**Tests**
+**Tests (completed)**
 
-Description: Unit tests for wallet and channel as well as On-chain integration tests.
+Description: Unit tests for wallet and channel as well as On-chain integration tests. ✔️
 
 Things needed from Stellar side: Testnet and/or access to local devnet ✔️
 
 ### CLI Demo client
 
-**CLI executable**
+**CLI executable (completed)**
 
-Description: Allows opening a channel with another user, send payments and settle the channel
+Description: Allows opening a channel with another user, send payments and settle the channel ✔️
 
 Things needed from Stellar side:
 
-**Optional test trace**
+**Optional test trace (completed)**
 
-Description: See above. The trace will automatically be executed and log the resulting trace.
+Description: See above. The trace will automatically be executed and log the resulting trace. ✔️
 
 Things needed from Stellar side:
